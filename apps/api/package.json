@@ -4,6 +4,12 @@
   "description": "",
   "private": true,
   "main": "index.js",
+  "types": "src/trpc/root.ts",
+  "exports": {
+    ".": {
+      "types": "./src/trpc/root.ts"
+    }
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit"

@@ -8,6 +8,7 @@
     "build": "turbo build",
     "typecheck": "turbo typecheck"
   },
+  "packageManager": "npm@11.4.2",
   "workspaces": [
     "apps/*",
     "packages/*"
