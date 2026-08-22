@@ -8,6 +8,7 @@ import {
 
 import { appRouter, type AppRouter } from "./trpc/root";
 import { createContext } from "./trpc/context";
+import { env } from "./config/env";
 
 async function start() {
   const server = Fastify({
@@ -15,7 +16,7 @@ async function start() {
   });
 
   await server.register(cors, {
-    origin: "http://localhost:3000",
+    origin: env.WEB_ORIGIN,
     credentials: true,
   });
 
@@ -34,7 +35,7 @@ async function start() {
   });
 
   await server.listen({
-    port: 4000,
+    port: env.API_PORT,
     host: "0.0.0.0",
   });
 }
