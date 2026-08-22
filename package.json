@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "infra:up": "docker compose --env-file infra/.env -f infra/compose.dev.yml up -d",
+    "infra:down": "docker compose --env-file infra/.env -f infra/compose.dev.yml down",
+    "infra:ps": "docker compose --env-file infra/.env -f infra/compose.dev.yml ps",
+    "infra:logs": "docker compose --env-file infra/.env -f infra/compose.dev.yml logs -f"
   },
   "packageManager": "npm@11.4.2",
   "workspaces": [
