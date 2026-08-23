@@ -9,11 +9,14 @@ import {
 import { appRouter, type AppRouter } from "./trpc/root";
 import { createContext } from "./trpc/context";
 import { env } from "./config/env";
+import { closeDatabase } from "./db";
 
 async function start() {
   const server = Fastify({
     logger: true,
   });
+
+  server.addHook("onClose", closeDatabase);
 
   await server.register(cors, {
     origin: env.WEB_ORIGIN,
@@ -40,7 +43,8 @@ async function start() {
   });
 }
 
-start().catch((error) => {
+start().catch(async (error) => {
   console.error(error);
+  await closeDatabase();
   process.exit(1);
 });

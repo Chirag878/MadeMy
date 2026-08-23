@@ -1,13 +1,10 @@
-import { BackendStatus } from "@/components/backend-status";
+import { CurriculumChapter } from "@/components/curriculum-chapter";
 
 export default function Home() {
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-zinc-50 p-6 font-sans dark:bg-black">
-      <main className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm dark:bg-zinc-900">
-        <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">
-          Backend Status
-        </h1>
-        <BackendStatus />
+    <div className="min-h-full flex-1 bg-zinc-50 px-6 py-12 font-sans dark:bg-black">
+      <main className="mx-auto w-full max-w-2xl rounded-2xl bg-white p-8 shadow-sm dark:bg-zinc-900">
+        <CurriculumChapter slug="pressure-winds-storms-and-cyclones" />
       </main>
     </div>
   );
