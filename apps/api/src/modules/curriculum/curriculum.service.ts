@@ -27,7 +27,6 @@ export async function getPublishedChapter(
       board: curricula.board,
       grade: curricula.grade,
       subject: curricula.subject,
-      version: curricula.version,
     })
     .from(curricula)
     .where(
@@ -50,7 +49,6 @@ export async function getPublishedChapter(
       title: chapters.title,
       slug: chapters.slug,
       order: chapters.order,
-      version: chapters.version,
     })
     .from(chapters)
     .where(
@@ -84,12 +82,10 @@ export async function getPublishedChapter(
     title: chapter.title,
     slug: chapter.slug,
     order: chapter.order,
-    version: chapter.version,
     curriculum: {
       board: curriculum.board,
       grade: curriculum.grade,
       subject: curriculum.subject,
-      version: curriculum.version,
     },
     concepts: orderedConcepts,
   };

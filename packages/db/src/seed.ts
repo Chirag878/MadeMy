@@ -19,7 +19,6 @@ const chapterSeed = {
   title: "Pressure, Winds, Storms & Cyclones",
   slug: "pressure-winds-storms-and-cyclones",
   order: 1,
-  version: 1,
 } as const;
 
 const conceptSeeds = [
@@ -75,16 +74,10 @@ try {
         board: "CBSE",
         grade: "8",
         subject: "Science",
-        version: 1,
         status: "published",
       })
       .onConflictDoUpdate({
-        target: [
-          curricula.board,
-          curricula.grade,
-          curricula.subject,
-          curricula.version,
-        ],
+        target: [curricula.board, curricula.grade, curricula.subject],
         set: {
           status: "published",
           updatedAt: new Date(),
@@ -108,7 +101,6 @@ try {
         set: {
           title: chapterSeed.title,
           order: chapterSeed.order,
-          version: chapterSeed.version,
           status: "published",
           updatedAt: new Date(),
         },
