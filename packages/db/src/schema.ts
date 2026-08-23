@@ -27,7 +27,6 @@ export const curricula = pgTable(
     board: text("board").notNull(),
     grade: text("grade").notNull(),
     subject: text("subject").notNull(),
-    version: integer("version").default(1).notNull(),
     status: publicationStatusEnum("status").default("draft").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
@@ -38,11 +37,10 @@ export const curricula = pgTable(
       .notNull(),
   },
   (table) => [
-    uniqueIndex("curricula_board_grade_subject_version_uidx").on(
+    uniqueIndex("curricula_board_grade_subject_uidx").on(
       table.board,
       table.grade,
       table.subject,
-      table.version,
     ),
     index("curricula_lookup_idx").on(
       table.board,
@@ -50,7 +48,6 @@ export const curricula = pgTable(
       table.subject,
       table.status,
     ),
-    check("curricula_version_positive_check", sql`${table.version} > 0`),
   ],
 );
 
@@ -64,7 +61,6 @@ export const chapters = pgTable(
     title: text("title").notNull(),
     slug: text("slug").notNull(),
     order: integer("display_order").notNull(),
-    version: integer("version").default(1).notNull(),
     status: publicationStatusEnum("status").default("draft").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
@@ -88,7 +84,6 @@ export const chapters = pgTable(
       table.status,
     ),
     check("chapters_order_nonnegative_check", sql`${table.order} >= 0`),
-    check("chapters_version_positive_check", sql`${table.version} > 0`),
   ],
 );
 
