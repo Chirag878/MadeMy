@@ -3,7 +3,13 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 
 import { createDb } from "./client.js";
-import { chapters, concepts, curricula } from "./schema.js";
+import {
+  chapters,
+  concepts,
+  curricula,
+  studentProfiles,
+  users,
+} from "./schema.js";
 
 dotenv.config({
   path: fileURLToPath(new URL("../.env", import.meta.url)),
@@ -68,6 +74,49 @@ const connection = createDb(databaseUrl);
 
 try {
   await connection.db.transaction(async (tx) => {
+    const [studentUser] = await tx
+      .insert(users)
+      .values({
+        email: "student.demo@mademy.local",
+        name: "Demo Student",
+        status: "active",
+      })
+      .onConflictDoUpdate({
+        target: users.email,
+        set: {
+          name: "Demo Student",
+          status: "active",
+          updatedAt: new Date(),
+        },
+      })
+      .returning({ id: users.id });
+
+    if (!studentUser) {
+      throw new Error("Failed to seed the development student.");
+    }
+
+    await tx
+      .insert(studentProfiles)
+      .values({
+        userId: studentUser.id,
+        board: "CBSE",
+        grade: "8",
+        preferredLanguage: "English",
+        timezone: "UTC",
+        onboardingCompleted: false,
+      })
+      .onConflictDoUpdate({
+        target: studentProfiles.userId,
+        set: {
+          board: "CBSE",
+          grade: "8",
+          preferredLanguage: "English",
+          timezone: "UTC",
+          onboardingCompleted: false,
+          updatedAt: new Date(),
+        },
+      });
+
     const [curriculum] = await tx
       .insert(curricula)
       .values({
@@ -134,6 +183,7 @@ try {
   console.log(
     "Seeded CBSE Class 8 Science: Pressure, Winds, Storms & Cyclones.",
   );
+  console.log("Seeded development student: student.demo@mademy.local.");
 } finally {
   await connection.close();
 }
