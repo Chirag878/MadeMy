@@ -4,17 +4,46 @@ import {
   curricula,
   and,
   asc,
-  desc,
   eq,
   type DbClient,
 } from "@mademy/db";
 
 type Database = DbClient["db"];
 
-export async function getPublishedChapterBySlug(
+type GetPublishedChapterInput = {
+  board: string;
+  grade: string;
+  subject: string;
+  chapterSlug: string;
+};
+
+export async function getPublishedChapter(
   db: Database,
-  slug: string,
+  input: GetPublishedChapterInput,
 ) {
+  const [curriculum] = await db
+    .select({
+      id: curricula.id,
+      board: curricula.board,
+      grade: curricula.grade,
+      subject: curricula.subject,
+      version: curricula.version,
+    })
+    .from(curricula)
+    .where(
+      and(
+        eq(curricula.board, input.board),
+        eq(curricula.grade, input.grade),
+        eq(curricula.subject, input.subject),
+        eq(curricula.status, "published"),
+      ),
+    )
+    .limit(1);
+
+  if (!curriculum) {
+    return null;
+  }
+
   const [chapter] = await db
     .select({
       id: chapters.id,
@@ -22,21 +51,15 @@ export async function getPublishedChapterBySlug(
       slug: chapters.slug,
       order: chapters.order,
       version: chapters.version,
-      board: curricula.board,
-      grade: curricula.grade,
-      subject: curricula.subject,
-      curriculumVersion: curricula.version,
     })
     .from(chapters)
-    .innerJoin(curricula, eq(chapters.curriculumId, curricula.id))
     .where(
       and(
-        eq(chapters.slug, slug),
+        eq(chapters.curriculumId, curriculum.id),
+        eq(chapters.slug, input.chapterSlug),
         eq(chapters.status, "published"),
-        eq(curricula.status, "published"),
       ),
     )
-    .orderBy(desc(curricula.version), desc(chapters.version))
     .limit(1);
 
   if (!chapter) {
@@ -63,10 +86,10 @@ export async function getPublishedChapterBySlug(
     order: chapter.order,
     version: chapter.version,
     curriculum: {
-      board: chapter.board,
-      grade: chapter.grade,
-      subject: chapter.subject,
-      version: chapter.curriculumVersion,
+      board: curriculum.board,
+      grade: curriculum.grade,
+      subject: curriculum.subject,
+      version: curriculum.version,
     },
     concepts: orderedConcepts,
   };

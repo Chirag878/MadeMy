@@ -15,10 +15,18 @@ type ChapterState =
   | { status: "error" };
 
 type CurriculumChapterProps = {
-  slug: string;
+  board: string;
+  grade: string;
+  subject: string;
+  chapterSlug: string;
 };
 
-export function CurriculumChapter({ slug }: CurriculumChapterProps) {
+export function CurriculumChapter({
+  board,
+  grade,
+  subject,
+  chapterSlug,
+}: CurriculumChapterProps) {
   const [state, setState] = useState<ChapterState>({ status: "loading" });
   const [requestKey, setRequestKey] = useState(0);
 
@@ -28,7 +36,12 @@ export function CurriculumChapter({ slug }: CurriculumChapterProps) {
     setState({ status: "loading" });
 
     trpc.curriculum.getChapter
-      .query({ slug })
+      .query({
+        board,
+        grade,
+        subject,
+        chapterSlug,
+      })
       .then((chapter) => {
         if (!active) {
           return;
@@ -49,7 +62,7 @@ export function CurriculumChapter({ slug }: CurriculumChapterProps) {
     return () => {
       active = false;
     };
-  }, [requestKey, slug]);
+  }, [board, chapterSlug, grade, requestKey, subject]);
 
   if (state.status === "loading") {
     return (
