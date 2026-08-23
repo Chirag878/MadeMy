@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   index,
   integer,
@@ -13,12 +14,59 @@ import {
 import {
   conceptDifficultyEnum,
   publicationStatusEnum,
+  userStatusEnum,
 } from "./enums.js";
 
 export {
   conceptDifficultyEnum,
   publicationStatusEnum,
+  userStatusEnum,
 } from "./enums.js";
+
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    name: text("name").notNull(),
+    status: userStatusEnum("status").default("active").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("users_email_uidx").on(table.email),
+    index("users_status_idx").on(table.status),
+  ],
+);
+
+export const studentProfiles = pgTable(
+  "student_profiles",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "restrict" }),
+    board: text("board").notNull(),
+    grade: text("grade").notNull(),
+    preferredLanguage: text("preferred_language").default("en").notNull(),
+    timezone: text("timezone").default("UTC").notNull(),
+    onboardingCompleted: boolean("onboarding_completed").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index("student_profiles_board_grade_idx").on(table.board, table.grade),
+  ],
+);
 
 export const curricula = pgTable(
   "curricula",

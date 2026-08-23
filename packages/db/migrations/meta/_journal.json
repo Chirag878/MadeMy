@@ -15,6 +15,13 @@
       "when": 1787499170493,
       "tag": "0001_remarkable_clea",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1787504214149,
+      "tag": "0002_minor_tana_nile",
+      "breakpoints": true
     }
   ]
 }

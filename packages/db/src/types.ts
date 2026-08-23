@@ -1,5 +1,15 @@
-import type { chapters, concepts, curricula } from "./schema.js";
+import type {
+  chapters,
+  concepts,
+  curricula,
+  studentProfiles,
+  users,
+} from "./schema.js";
 
+export type User = typeof users.$inferSelect;
+export type NewUser = typeof users.$inferInsert;
+export type StudentProfile = typeof studentProfiles.$inferSelect;
+export type NewStudentProfile = typeof studentProfiles.$inferInsert;
 export type Curriculum = typeof curricula.$inferSelect;
 export type NewCurriculum = typeof curricula.$inferInsert;
 export type Chapter = typeof chapters.$inferSelect;
