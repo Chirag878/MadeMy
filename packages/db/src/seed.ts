@@ -16,6 +16,7 @@ dotenv.config({
 });
 
 const databaseUrl = process.env.DATABASE_URL;
+const DEVELOPMENT_STUDENT_ID = "00000000-0000-4000-8000-000000000001";
 
 if (!databaseUrl) {
   throw new Error("DATABASE_URL is required. Add it to packages/db/.env.");
@@ -77,6 +78,7 @@ try {
     const [studentUser] = await tx
       .insert(users)
       .values({
+        id: DEVELOPMENT_STUDENT_ID,
         email: "student.demo@mademy.local",
         name: "Demo Student",
         status: "active",
